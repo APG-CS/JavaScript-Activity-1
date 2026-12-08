@@ -21,7 +21,7 @@ body {
     color: #000000;
     border-radius: 30px;
     text-align: center;
-    background: rgba(4, 4, 4, 0.726);
+    background: rgba(2, 1, 1, 0.726);
 }
 
 .todo-card {
@@ -30,7 +30,7 @@ body {
     margin: 0 auto;
     padding: 14px 20px 22px;
     border-radius: 14px;
-    background: #00000080;
+    background: rgba(2, 1, 1, 0);
 }
 
 h1 {
@@ -75,7 +75,7 @@ h1 {
     height: 46px;
     border: 0;
     border-radius: 8px;
-    background: #b5b6b7;
+    background: #bdbdbd;
     color: #000000;
     font-size: 16px;
     cursor: pointer;
@@ -98,18 +98,18 @@ h1 {
     height: 32px;
     border: 0;
     border-radius: 7px;
-    background: #b5b6b7;
+    background: #bdbdbd;
     color: #000000;
     font-size: 14px;
     cursor: pointer;
 }
 
 .filter-btn:hover {
-    background: #8f9194;
+    background: #757171;
 }
 
 .filter-btn.active {
-    background: #f7f4f4;
+    background: #838383;
     font-weight: bold;
 }
 
@@ -122,14 +122,14 @@ h1 {
     height: 40px;
     display: flex;
     align-items: center;
-    border: 1px solid #bfc4cb;
+    border: 1px solid #aaabad;
     border-radius: 7px;
     background: #fffdfd;
     padding: 0 9px;
 }
 
 .todo-item.completed {
-    background: #9e9fa1;
+    background: #64a67d;
 }
 
 .todo-item label {
@@ -147,7 +147,7 @@ h1 {
     width: 16px;
     height: 16px;
     margin: 0;
-    accent-color: #17e0096c;
+    accent-color: #13a7086c;
     cursor: pointer;
     flex-shrink: 0;
 }
