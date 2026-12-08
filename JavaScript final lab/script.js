@@ -3,16 +3,28 @@ const input = document.getElementById("todo-input");
 const list = document.getElementById("todo-list");
 const count = document.getElementById("todo-count");
 
+let currentFilter = "all";
+
 let todos = [
-    { text: "Task C", completed: false },
-    { text: "Task B", completed: false },
-    { text: "Task A", completed: false }
+    { text: "JavaScript Activity 1", subject: "Web Development", type: "Laboratory Activity", completed: false },
+    { text: "Logic Gates Worksheet", subject: "Computer Architecture", type: "Assignment", completed: false },
+    { text: "Chapter 1 Quiz", subject: "Mathematics", type: "Quiz", completed: false }
 ];
+
+function setFilter(filter, btn) {
+    currentFilter = filter;
+    document.querySelectorAll(".filter-btn").forEach((b) => b.classList.remove("active"));
+    btn.classList.add("active");
+    renderTodos();
+}
 
 function renderTodos() {
     list.innerHTML = "";
 
     todos.forEach((todo, index) => {
+        if (currentFilter === "pending" && todo.completed) return;
+        if (currentFilter === "completed" && !todo.completed) return;
+
         const item = document.createElement("div");
         item.className = `todo-item${todo.completed ? " completed" : ""}`;
 
@@ -29,7 +41,7 @@ function renderTodos() {
 
         const text = document.createElement("span");
         text.className = "task-text";
-        text.textContent = todo.text;
+        text.textContent = `${todo.text} (${todo.subject} - ${todo.type})`;
 
         label.append(checkbox, text);
 
@@ -54,21 +66,37 @@ function renderTodos() {
         list.appendChild(item);
     });
 
+    if (list.innerHTML === "") {
+        list.innerHTML = `<p style="color: rgb(238, 238, 238); text-align: center; margin: 10px 0;">No tasks found.</p>`;
+    }
+
     const completed = todos.filter((todo) => todo.completed).length;
-    count.textContent = `${completed} / ${todos.length} todos completed`;
+    const pending = todos.length - completed;
+    count.textContent = `Total: ${todos.length} | Pending: ${pending} | Completed: ${completed}`;
 }
 
 form.addEventListener("submit", (event) => {
     event.preventDefault();
 
     const taskText = input.value.trim();
-    if (!taskText) {
+    const subjectText = document.getElementById("subject-input").value.trim();
+    const typeText = document.getElementById("type-input").value;
+
+    if (!taskText || !subjectText) {
+        alert("Please fill out both the task and subject.");
         input.focus();
         return;
     }
 
-    todos.push({ text: taskText, completed: false });
+    todos.push({
+        text: taskText,
+        subject: subjectText,
+        type: typeText,
+        completed: false
+    });
+
     input.value = "";
+    document.getElementById("subject-input").value = "";
     renderTodos();
     input.focus();
 });

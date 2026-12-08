@@ -10,25 +10,45 @@
     <section class="header">
         <h1><img src="Images/logo.png" alt="Logo"></h1>
 
-    <main class="todo-card">
-        <h1 style="color: white;">To Do List</h1>
+        <main class="todo-card">
+            <h1 style="color: white;">To Do List</h1>
 
-        <form class="todo-form" id="todo-form">
-            <input
-                id="todo-input"
-                type="text"
-                placeholder="What needs to be done?"
-                autocomplete="off"
-                aria-label="New task"
-            >
-            <button type="submit">Add</button>
-        </form>
+            <form class="todo-form" id="todo-form">
+                <input
+                    id="todo-input"
+                    type="text"
+                    placeholder="What needs to be done?"
+                    autocomplete="off"
+                    aria-label="New task"
+                >
+                <input
+                    id="subject-input"
+                    type="text"
+                    placeholder="Subject"
+                    autocomplete="off"
+                    aria-label="Subject"
+                >
+                <select id="type-input" aria-label="Task Type">
+                    <option value="Assignment">Assignment</option>
+                    <option value="Quiz">Quiz</option>
+                    <option value="Examination">Examination</option>
+                    <option value="Project">Project</option>
+                    <option value="Laboratory Activity">Laboratory Activity</option>
+                </select>
+                <button type="submit">Add</button>
+            </form>
 
-        <div class="todo-list" id="todo-list" aria-live="polite"></div>
+            <div class="filter-buttons">
+                <button type="button" class="filter-btn active" onclick="setFilter('all', this)">All</button>
+                <button type="button" class="filter-btn" onclick="setFilter('pending', this)">Pending</button>
+                <button type="button" class="filter-btn" onclick="setFilter('completed', this)">Completed</button>
+            </div>
 
-        <p style="color: rgb(238, 238, 238);" class="todo-count" id="todo-count">0 / 3 todos completed</p>
-    </main>
- </section>
+            <div class="todo-list" id="todo-list" aria-live="polite"></div>
+
+            <p style="color: rgb(238, 238, 238);" class="todo-count" id="todo-count">0 / 3 todos completed</p>
+        </main>
+    </section>
 
     <script src="script.js"></script>
 </body>
