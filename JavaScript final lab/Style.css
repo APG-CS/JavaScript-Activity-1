@@ -64,7 +64,7 @@ h1 {
 }
 
 .todo-form input:focus {
-    border-color: #4f535c;
+    border-color: #2a2c31;
 }
 
 .todo-form button {
@@ -72,7 +72,7 @@ h1 {
     height: 46px;
     border: 0;
     border-radius: 8px;
-    background: #a4a5ab;
+    background: #b5b6b7;
     color: #000000;
     font-size: 16px;
     cursor: pointer;
